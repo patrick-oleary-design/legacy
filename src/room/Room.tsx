@@ -21,6 +21,11 @@ const START: { eye: V3; yaw: number; pitch: number } = { eye: [0.25, 1.52, 1.75]
 const facing = (e: V3, a: V3) => { const x = a[0] - e[0], y = a[1] - e[1], z = a[2] - e[2]; return { yaw: Math.atan2(-x, -z), pitch: Math.atan2(y, Math.hypot(x, z)) } }
 const near = (a: number, b: number) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return a + d }
 
+function useNarrow() {
+  const [n, set] = useState(() => innerWidth < 760)
+  useEffect(() => { const f = () => set(innerWidth < 760); addEventListener('resize', f); return () => removeEventListener('resize', f) }, [])
+  return n
+}
 export function Room({ l, open, add, go, still }: { l: Legacy; open: (list: Memory[], m: Memory) => void; add: (s?: Seed) => void; go: (x: 'walk' | 'listen') => void; still: boolean }) {
   useLegacy(l)
   const seen = l.seen, p = l.person, of = useMemo(() => Object.fromEntries(THINGS.map((t) => [t.id, t.kinds ? seen.filter((m) => t.kinds!.includes(m.kind)) : []])) as Record<string, Memory[]>, [seen]), vivid = (grainsFor(seen.length) - FEW) / (MOST - FEW)
@@ -79,7 +84,7 @@ export function Room({ l, open, add, go, still }: { l: Legacy; open: (list: Memo
         const el = labels.current[t.id]
         if (!el) continue
         const [x, y, z] = t.label, W = m[3] * x + m[7] * y + m[11] * z + m[15], sx = (m[0] * x + m[4] * y + m[8] * z + m[12]) / W, sy = (m[1] * x + m[5] * y + m[9] * z + m[13]) / W, on = W > 0.2 && Math.abs(sx) < 0.96 && Math.abs(sy) < 0.94 && !s.at
-        el.style.transform = `translate(${(((sx + 1) / 2) * w).toFixed(1)}px, ${(((1 - sy) / 2) * h).toFixed(1)}px) translate(-50%, -100%)`
+        if (on) { const half = el.offsetWidth / 2 + 8; el.style.transform = `translate(${Math.max(half, Math.min(w - half, ((sx + 1) / 2) * w)).toFixed(1)}px, ${Math.max(118, ((1 - sy) / 2) * h).toFixed(1)}px) translate(-50%, -100%)` }
         el.classList.toggle('is-off', !on)
       }
     }
@@ -126,7 +131,7 @@ export function Room({ l, open, add, go, still }: { l: Legacy; open: (list: Memo
     return () => { on = false }
   }, [l, photos])
 
-  const items = thing ? of[thing.id] : []
+  const items = thing ? of[thing.id] : [], narrow = useNarrow(), things = THINGS.filter((t) => t.id !== 'paper' || (l.canAdd && !l.as)), called = (t: Thing) => (t.kinds ? (of[t.id].length ? t.name : t.none) : t.id === 'window' ? HOURS[(light + 1) % 3].name : t.id === 'lamp' ? (lamp ? 'Lamp off' : 'Lamp on') : t.name)
   // What's on. It goes off when you walk away
   const [on, setOn] = useState<string | null>(null), set = useRef<HTMLVideoElement | null>(null)
   useEffect(() => { setOn(at === 'films' ? of.films[0]?.id ?? null : null) }, [at]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -144,7 +149,8 @@ export function Room({ l, open, add, go, still }: { l: Legacy; open: (list: Memo
       <canvas ref={canvas} aria-hidden />
       <h1 className="hidden">{p.name}’s room</h1>
       {broken && <div className="room__sorry"><p className="quote">This browser can’t draw the room.</p><Link onClick={() => go('walk')}>Go for a walk instead</Link></div>}
-      {!broken && THINGS.filter((t) => t.id !== 'paper' || (l.canAdd && !l.as)).map((t) => <button key={t.id} type="button" ref={(e) => void (labels.current[t.id] = e)} className={`tag ${t.kinds && !of[t.id].length ? 'is-none' : ''} ${ready ? '' : 'is-off'}`} onClick={() => use(t)} onPointerEnter={() => (cam.current.hover = t.parts[0])} onPointerLeave={() => (cam.current.hover = -1)} tabIndex={at ? -1 : 0}>{t.kinds ? (of[t.id].length ? t.name : t.none) : t.id === 'window' ? HOURS[(light + 1) % 3].name : t.id === 'lamp' ? (lamp ? 'Lamp off' : 'Lamp on') : t.name}</button>)}
+      {!broken && !narrow && things.map((t) => <button key={t.id} type="button" ref={(e) => void (labels.current[t.id] = e)} className={`tag ${t.kinds && !of[t.id].length ? 'is-none' : ''} ${ready ? '' : 'is-off'}`} onClick={() => use(t)} onPointerEnter={() => (cam.current.hover = t.parts[0])} onPointerLeave={() => (cam.current.hover = -1)} tabIndex={at ? -1 : 0} onFocus={(e) => { if (e.currentTarget.matches(':focus-visible') && e.currentTarget.classList.contains('is-off')) { const c = cam.current, f = facing(c.eye, t.at); c.to = { eye: [...c.eye], yaw: near(c.yaw, f.yaw), pitch: f.pitch } } }}>{called(t)}</button>)}
+      {!broken && narrow && !at && ready && <nav className="room__list" aria-label="In the room">{things.map((t) => <button key={t.id} type="button" className={t.kinds && !of[t.id].length ? 'is-none' : ''} onClick={() => use(t)}>{called(t)}</button>)}</nav>}
       {!at && ready && <p className="room__how small">{matchMedia('(hover: none)').matches ? 'Drag to look round. Tap anything.' : 'Drag to look round, W A S D to walk, and press anything.'}</p>}
       {thing && (
         <section className="shelf" aria-label={thing.name}>

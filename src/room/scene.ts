@@ -9,7 +9,7 @@ export const THINGS: Thing[] = [
   { id: 'songs', name: 'Songs', parts: [B.SONGS, B.RECORD], at: [1.5, 0.72, -1.88], r: 0.62, label: [1.5, 1.28, -1.95], eye: [1.05, 1.66, -0.42], kinds: ['song'], none: 'No songs yet' },
   { id: 'films', name: 'Films', parts: [B.FILMS, B.SCREEN], at: [1.86, 0.7, -0.62], r: 0.46, label: [1.88, 1.06, -0.62], eye: [0.42, 1.05, -0.95], kinds: ['film'], none: 'No films yet' },
   { id: 'voices', name: 'Voices', parts: [B.VOICES], at: [2.02, 0.7, 0.38], r: 0.3, label: [2.02, 0.93, 0.38], eye: [1.12, 1.28, 0.3], kinds: ['voice'], none: 'Nobody’s rung yet' },
-  { id: 'small', name: 'Jokes, sayings, small things', parts: [B.SMALL], at: [-1.72, 0.6, -0.42], r: 0.3, label: [-1.72, 0.8, -0.42], eye: [-1.12, 1.25, 0.42], kinds: ['joke', 'saying', 'detail'], none: 'An empty tin' },
+  { id: 'small', name: 'The tin of small things', parts: [B.SMALL], at: [-1.72, 0.6, -0.42], r: 0.3, label: [-1.72, 0.8, -0.42], eye: [-1.12, 1.25, 0.42], kinds: ['joke', 'saying', 'detail'], none: 'An empty tin' },
   { id: 'chair', name: 'Sit down', parts: [B.CHAIR], at: [-0.92, 0.55, -0.42], r: 0.5, label: [-0.86, 1.13, -0.5], eye: [-0.84, 1.1, -0.36] },
   { id: 'lamp', name: 'The lamp', parts: [B.LAMP, B.SHADE], at: [-1.72, 1.5, -1.02], r: 0.28, label: [-1.72, 1.78, -1.02] },
   { id: 'window', name: 'The time of day', parts: [B.WINDOW], at: [-2.3, 1.5, -0.25], r: 0.6, label: [-2.28, 2.32, 0.1] },

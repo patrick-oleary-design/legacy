@@ -243,7 +243,7 @@ export function draw(g: CanvasRenderingContext2D, f: Figure, o: Look) {
     const px = o.x + way * x + Math.sin(o.t * 1.3 + r * 40) * 0.4, py = o.y - y + Math.cos(o.t * 1.1 + q * 40) * 0.4
     let pale = false, cut = false
     for (const c of boxes) if (px > c[0] && px < c[2] && py > c[1] && py < c[3]) { if (c[4]) cut = i % 2 === 0; else pale = true; break }
-    const want = cut ? o.over!.page : pale ? o.over!.ink : lit ? o.lit!.colour : o.ink
+    const want = cut ? o.over!.page : pale ? (i % 5 < 2 ? '#17191f' : o.over!.ink) : lit ? o.lit!.colour : o.ink
     if (want !== now) g.fillStyle = now = want
     g.globalAlpha = base * a * (cut || (lit && !pale) ? 1 : pale || o.bright ? 0.2 + 0.8 * l * l + 0.12 * l : 0.96 - 0.72 * l)
     const d = size * (0.7 + 0.6 * q) * (lit ? 1.35 : 1)

@@ -1,0 +1,3 @@
+import { draw, makeFigure } from '../src/dust/figure'
+const icon = (s: number) => { const c = document.createElement('canvas'); c.width = c.height = s; const g = c.getContext('2d')!, l = g.createLinearGradient(0, 0, s, 0); l.addColorStop(0, '#0f1627'); l.addColorStop(0.55, '#3f426b'); l.addColorStop(1, '#efc3a2'); g.fillStyle = l; g.fillRect(0, 0, s, s); g.fillStyle = '#ffffff'; g.fillRect(0, s * 0.775, s, Math.max(1, s * 0.012)); draw(g, makeFigure({}, 9000), { x: s * 0.52, y: s * 0.775, tall: s * 0.56, age: 40, phase: 0.03, go: 1, t: 2, grains: 9000, ink: '#ffffff', wind: 0.9, turn: 0.28 }); return c.toDataURL('image/png') }
+Object.assign(window, { icon })

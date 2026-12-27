@@ -9,7 +9,7 @@
 }
 * { box-sizing: border-box; }
 html { height: 100%; background: var(--page); transition: --page 1s ease, --ink .45s ease .2s, --lit .45s ease .2s; -webkit-text-size-adjust: 100%; }
-body { margin: 0; height: 100%; overflow: hidden; background: var(--page); color: var(--ink); font: 450 var(--text)/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; height: 100%; overflow: clip; background: var(--page); color: var(--ink); font: 450 var(--text)/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
 #root { height: 100%; }
 h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; padding: 0; font: inherit; list-style: none; }
 button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
@@ -46,7 +46,7 @@ button:disabled { cursor: default; }
 .as { position: fixed; z-index: 21; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 14px); transform: translateX(-50%); display: flex; align-items: center; gap: 1.2em; padding: 4px 22px; border-radius: 30px; background: var(--ink); color: var(--page); white-space: nowrap; }
 
 /* ——— The walk */
-.walk { position: fixed; inset: 0; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.walk { position: fixed; inset: 0; overflow: clip; user-select: none; -webkit-user-select: none; }
 .walk__story { position: absolute; inset: 0; overflow: auto hidden; overscroll-behavior: contain; scrollbar-width: none; touch-action: pan-x; outline: none; }
 .walk__story::-webkit-scrollbar { display: none; }
 .is-dragged, .is-dragged * { cursor: grabbing !important; }
@@ -279,17 +279,19 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .notice { position: fixed; z-index: 50; left: 50%; bottom: 24px; translate: -50% 0; display: flex; align-items: center; gap: 24px; width: max-content; max-width: calc(100% - 2 * var(--edge)); padding: 10px 24px; border-radius: 6px; background: var(--ink); color: var(--page); }
 
 /* ——— The room */
-.room { position: fixed; inset: 0; overflow: hidden; background: #080b12; user-select: none; -webkit-user-select: none; }
+.room { position: fixed; inset: 0; overflow: clip; background: #080b12; user-select: none; -webkit-user-select: none; }
 .room canvas:first-child { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .tag { position: absolute; left: 0; top: 0; min-height: 40px; padding: 6px 15px 7px; border-radius: 20px; background: #0f1627d9; color: #fff; font-size: .88em; line-height: 1.5; white-space: nowrap; transition: opacity .4s, background .2s; will-change: transform; }
 .tag.is-none { background: none; color: #c5ccdc; font-style: italic; text-shadow: 0 0 8px #0f1627, 0 0 3px #0f1627; }
 .tag.is-off { opacity: 0; pointer-events: none; }
+.tag.is-off:focus-visible { opacity: 1; }
 @media (hover: hover) { .tag:hover { background: #fff; color: #0f1627; text-shadow: none; } }
 .room__how { position: absolute; left: var(--edge); bottom: calc(env(safe-area-inset-bottom) + 20px); pointer-events: none; }
 .room__sorry { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1em; }
 .shelf { position: absolute; right: var(--edge); top: 92px; max-height: calc(100% - 120px); width: min(25em, 40vw); overflow: auto; padding: 4px 26px 24px; border-radius: 10px; background: #0f1627e6; animation: rise .6s cubic-bezier(.2, .7, .2, 1) .35s both; user-select: text; -webkit-user-select: text; }
 .shelf__top { position: sticky; top: -4px; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 1em; padding: 18px 0 10px; background: #0f1627; }
-.shelf li { display: grid; gap: .5em; padding: 18px 0; border-top: 1.5px solid var(--hair); }
+.shelf__top .link { white-space: nowrap; }
+.shelf li { justify-items: start; display: grid; gap: .5em; padding: 18px 0; border-top: 1.5px solid var(--hair); }
 .shelf li > button { display: grid; gap: .3em; }
 .shelf .note { font-weight: 500; }
 .shelf .voice { gap: 18px; } .shelf .round { width: 54px; height: 54px; }
@@ -298,3 +300,8 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .shelf .row { padding-top: .6em; }
 .is-solid + .room { top: 0; }
 @media (max-width: 860px), (max-aspect-ratio: 1/1) { .shelf { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 52vh; border-radius: 14px 14px 0 0; padding-bottom: calc(env(safe-area-inset-bottom) + 24px); } }
+
+.room__list { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 16px); display: flex; gap: 8px; overflow: auto; padding: 4px var(--edge); scrollbar-width: none; }
+.room__list button { flex: none; min-height: 44px; padding: 8px 17px; border-radius: 22px; background: #0f1627e6; color: #fff; }
+.room__list button.is-none { color: #c5ccdc; font-style: italic; }
+.room__list + .room__how { bottom: calc(env(safe-area-inset-bottom) + 72px); }

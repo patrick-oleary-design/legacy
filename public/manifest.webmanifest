@@ -1,0 +1,5 @@
+{
+  "name": "Yore Legacy", "short_name": "Legacy", "description": "A private place to remember somebody, made by the people who knew them.",
+  "start_url": "/", "scope": "/", "display": "standalone", "background_color": "#0f1627", "theme_color": "#0f1627",
+  "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }, { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }]
+}
