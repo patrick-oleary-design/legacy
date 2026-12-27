@@ -78,7 +78,7 @@ im=Image.new('RGB',(3200,2400),(180,120,90)); e=im.getexif(); g=e.get_ifd(0x8825
   // Back at Kim's: what Raf said is there, and she can see it the way Mum does
   await kim.p.reload(); await kim.p.waitForTimeout(1200)
   const kims = await kim.everything(); assert.ok(kims.includes('one song') && kims.includes('bishop'))
-  await kim.press('Look after it'); await kim.press(/^Change$/, 0); await kim.press(/^See it as Mum/); await kim.sees('This is what Mum sees')
+  await kim.press('Look after it'); await kim.press(/^Change$/, 1); await kim.press(/^See it as Mum/); await kim.sees('This is what Mum sees')
   assert.ok(!(await kim.everything()).includes('bishop')); await kim.shot('10-as-mum'); await kim.press('Stop')
 
   // A copy, without the camera's notes in it
@@ -88,7 +88,7 @@ im=Image.new('RGB',(3200,2400),(180,120,90)); e=im.getexif(); g=e.get_ifd(0x8825
 
   // Another phone, with her own link; and then Mum's is closed
   const again = await person('Kim again', true); await again.p.goto(own); await again.sees('Walk with Sol'); assert.ok((await again.everything()).includes('bishop'))
-  await kim.press(/^Change$/, 0); await kim.press('Close this link'); await kim.press('Yes, do that'); await kim.p.waitForTimeout(800)
+  await kim.press(/^Change$/, 1); await kim.press('Close this link'); await kim.press('Yes, do that'); await kim.p.waitForTimeout(800)
   await mum.p.reload(); await mum.sees('has been closed')
   // The room, with only some things in it
   await kim.p.evaluate(() => (location.hash = location.hash.replace(/\/\w+$/, '/room'))); await kim.p.waitForTimeout(9000); await kim.shot('11-room')
