@@ -15,8 +15,9 @@ import type { Memory, Shape, Teller } from '../doc/types'
 import { middle } from '../doc/when'
 import { ageing, draw, grainsFor, FEW, makeFigure, MOST } from '../dust/figure'
 import { Name } from '../dust/Name'
+import { Portrait } from '../dust/Portrait'
 import type { Legacy } from '../safe/legacy'
-import { CALM, Link, useNear } from '../ui'
+import { CALM, Link, useNear, useUrl } from '../ui'
 import { hour, paint } from './light'
 import { Piece, type Room } from './pieces'
 import { STAND, useStrip, type Strip } from './strip'
@@ -69,13 +70,15 @@ export function Walk({ l, open, add, go, still, by }: Props) {
     const role = asks.people.filter((q) => q.id === `as-${c.empty}`), rest = [...asks.small, ...asks.big, ...asks.people.filter((q) => !q.id.startsWith('as-'))]
     return [...role, rest[(i * 3) % rest.length], rest[(i * 3 + 5) % rest.length]].slice(0, c.memories.length ? 1 : 3)
   }
+  const [face] = useUrl(l, p.portrait)
   let k = 0
   const small = Math.max(64, Math.min(r.tall ? r.W / (p.name.length * 0.56) : r.W * 0.17, (r.line - r.top) * 0.62, 260))
   return (
     <div className="walk" ref={page} style={{ '--line': `${r.line}px`, '--them': `${r.them}px` } as CSSProperties}>
       <div className="walk__story" ref={story} tabIndex={-1} {...(still ? { inert: true } : {})}>
         <div className="walk__track">
-          <section className="walk__intro" data-chapter style={{ width: r.tall ? r.W * 1.12 : Math.max(r.W * 0.98, 900) }}>
+          <section className="walk__intro" data-chapter style={{ width: r.tall ? r.W * (face ? 1.75 : 1.12) : Math.max(r.W * 0.98, 900) }}>
+            {face && <div className="walk__face" style={r.tall ? { left: r.W * 1.02, top: r.line - r.H * 0.36 } : { right: r.W * 0.05, top: r.line - r.H * 0.39 }}><Portrait src={face} vivid={vivid} w={Math.round(r.H * (r.tall ? 0.32 : 0.44))} h={Math.round(r.H * (r.tall ? 0.42 : 0.58))} /></div>}
             <div className="up"><h1><Name vivid={vivid} size={Math.round(small)}>{p.name}</Name></h1></div>
             <div className="down">
               <p className="lead">{roles(p.roles, p.self)}{p.self || !(p.born || p.died) ? '' : ` ${[p.born?.text, p.died?.text].filter(Boolean).join(' to ')}.`}</p>
