@@ -92,6 +92,18 @@ async function api(req: Request, env: Env, path: string[]): Promise<Response> {
       return json({ legacy: { id: p.legacy_id, person: l!.person, rev: l!.rev, ...(p.role === 'keeper' ? { bytes: l!.bytes } : {}) }, pass: passOut(p), items: items.filter((i) => sees(p, i)).map((i) => itemOut(i, p)) })
     }
 
+    // Your own name; or a new lock on your own door, and the old link stops working
+    case 'PUT me': {
+      if (p.sort !== 'person') no(403, 'Only for somebody’s own link')
+      const b = await body(), mine = (await env.DB.prepare('SELECT id, wraps FROM items WHERE legacy_id = ? AND pass_id = ?').bind(p.legacy_id, p.id).all<Item>()).results, fresh = (b.wraps ?? {}) as Record<string, string>
+      if (b.auth && mine.some((i) => typeof fresh[i.id] !== 'string')) no(409, 'Something new’s been added since. Try that again')
+      await env.DB.batch([
+        env.DB.prepare('UPDATE passes SET grant_ = ?, card = ?, escrow = ?, about = NULL, auth = ? WHERE id = ?').bind(text(b.grant), text(b.card, 8000), text(b.escrow, 8000), b.auth ? await hash(text(b.auth, 60)) : (await env.DB.prepare('SELECT auth FROM passes WHERE id = ?').bind(p.id).first<{ auth: string }>())!.auth, p.id),
+        ...(b.auth ? mine.map((i) => env.DB.prepare('UPDATE items SET wraps = ? WHERE id = ?').bind(JSON.stringify({ ...JSON.parse(i.wraps), mine: text(fresh[i.id], 500) }), i.id)) : []),
+      ])
+      return json({ ok: true })
+    }
+
     case 'PUT person': {
       keeper()
       const b = await body()

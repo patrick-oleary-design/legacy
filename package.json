@@ -11,6 +11,7 @@
     "build": "tsc --noEmit && tsc --noEmit -p worker && vite build",
     "db:local": "wrangler d1 migrations apply yore-legacy --local",
     "test": "npm run build && node --test \"tests/*.test.mjs\"",
+    "test:journey": "npm run build && node tests/journey.mjs",
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {

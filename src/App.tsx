@@ -67,7 +67,7 @@ function Open({ l, lens, go, landing, landed }: { l: Legacy; lens: Lens; go: (id
   const [view, setView] = useState<{ list: string[]; id: string } | null>(null), [seed, setSeed] = useState<Seed | null>(null), [edit, setEdit] = useState<Memory>(), [menu, setMenu] = useState(false), [by, setBy] = useState<Teller | null>(null), p = l.person
   const to = (x: Lens) => { setMenu(false); if (x !== 'all') setBy(null); go(l.id, x) }, add = (s: Seed = {}) => { stop(); setMenu(false); setSeed(s) }
   const list = view ? view.list.map((id) => l.seen.find((m) => m.id === id)).filter((m): m is Memory => !!m) : [], now = view && list.find((m) => m.id === view.id)
-  const open = (ms: Memory[], m: Memory) => setView({ list: ms.map((x) => x.id), id: m.id }), join = seed && l instanceof Kept && l.sort === 'link' ? l : null
+  const open = (ms: Memory[], m: Memory) => setView({ list: ms.map((x) => x.id), id: m.id }), join = seed && l instanceof Kept && (l.sort === 'link' || (l.me && !l.me.relation && !p.self)) ? l : null
   useEffect(() => { if (lens === 'keep') paint(...hour(5, 7)) }, [lens])
   const links = LENSES.filter(([x]) => x !== 'keep' || l.canAdd).map(([x, name]) => [x, x === 'keep' && !l.canKeep ? 'Yours' : name] as const)
   return (

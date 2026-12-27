@@ -61,7 +61,7 @@ export function page(d: Doc): string {
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(p.full ?? p.name)}</title>
 <style>body{max-width:38em;margin:3em auto;padding:0 1.2em;font:1.15em/1.6 Georgia,serif;color:#17191f;background:#fff}h1{font-size:2.6em;line-height:1.1;margin:0}article{margin:3.5em 0;break-inside:avoid}h2{font-size:1.4em;line-height:1.25;margin:0 0 .4em}img,video{max-width:100%;height:auto}audio{width:100%}.by,.said{color:#565b66;font-size:.9em}p{margin:.5em 0;white-space:pre-line}</style>
 <h1>${esc(p.full ?? p.name)}</h1><p>${esc([p.born?.text, p.died?.text].filter(Boolean).join(' to '))}</p>${p.line ? `<p>${esc(p.line)}</p>` : ''}
-${ms.map((m) => `<article id="${m.id}">${m.title ? `<h2>${esc(m.title)}</h2>` : ''}${m.asked ? `<p class="by">${esc(m.asked)}</p>` : ''}${m.media.map(show).join('')}${m.text ? `<p>${esc(m.text)}</p>` : ''}${m.more ? `<p>${esc(m.more)}</p>` : ''}<p class="by">${esc([`${m.by.name}, ${m.by.relation}`, m.when?.text, m.where].filter(Boolean).join('. '))}</p></article>`).join('\n')}
+${ms.map((m) => `<article id="${m.id}">${m.title ? `<h2>${esc(m.title)}</h2>` : ''}${m.asked ? `<p class="by">${esc(m.asked)}</p>` : ''}${m.media.map(show).join('')}${m.text ? `<p>${esc(m.text)}</p>` : ''}${m.more ? `<p>${esc(m.more)}</p>` : ''}<p class="by">${esc([[m.by.name, m.by.relation].filter(Boolean).join(', '), m.when?.text, m.where].filter(Boolean).join('. '))}</p></article>`).join('\n')}
 <p class="by">A copy of a Yore Legacy, saved ${d.saved.slice(0, 10)}. The same words are in legacy.json, for a machine to read, and everything else is in the media folder.</p></html>`
 }
 const README = (d: Doc) => `${d.person.full ?? d.person.name}

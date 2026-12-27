@@ -19,7 +19,7 @@ import { Play } from './pieces'
 /** What's said for each, and what's shown while it is. */
 export function spoken(m: Memory): string[] {
   const pic = m.media.find((x) => /^(image|video)\//.test(x.type)), at = [m.when?.text, m.where].filter(Boolean).join(', ')
-  return [`From ${m.by.name}, ${m.by.relation}${at ? `. ${at}` : ''}.`, m.asked, m.title, pic?.words && `${pic.type.startsWith('video/') ? 'A film' : 'A photograph'}. ${pic.words}`, ...(m.text ?? '').split(/\n{2,}/), m.kind === 'song' ? m.more && `By ${m.more}.` : m.more].filter((x): x is string => !!x)
+  return [`From ${who(m)}${at ? `. ${at}` : ''}.`, m.asked, m.title, pic?.words && `${pic.type.startsWith('video/') ? 'A film' : 'A photograph'}. ${pic.words}`, ...(m.text ?? '').split(/\n{2,}/), m.kind === 'song' ? m.more && `By ${m.more}.` : m.more].filter((x): x is string => !!x)
 }
 /** Only voices that live on this device: some browsers send what's read out to a company to be spoken, and these words aren't theirs. */
 function reader(): SpeechSynthesisVoice | null {

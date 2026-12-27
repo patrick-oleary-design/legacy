@@ -40,6 +40,9 @@ export function Sheet({ children, close, label, className = '' }: { children: Re
   shut.current = close
   useEffect(() => {
     const was = document.activeElement as HTMLElement | null, el = ref.current!
+    // What's behind it is out of reach, however you're reaching
+    const behind = [...el.parentElement!.children, ...document.querySelectorAll('.top')].filter((x): x is HTMLElement => x instanceof HTMLElement && !x.contains(el) && !x.classList.contains('sheet') && !x.inert)
+    behind.forEach((x) => (x.inert = true))
     el.focus()
     const key = (e: KeyboardEvent) => {
       // (only the top one)
@@ -53,12 +56,12 @@ export function Sheet({ children, close, label, className = '' }: { children: Re
       }
     }
     addEventListener('keydown', key, true)
-    return () => { removeEventListener('keydown', key, true); was?.focus?.() }
+    return () => { removeEventListener('keydown', key, true); behind.forEach((x) => (x.inert = false)); was?.focus?.() }
   }, [])
   return <div ref={ref} className={`sheet ${className}`} role="dialog" aria-modal="true" aria-label={label} tabIndex={-1}>{children}</div>
 }
 
-export const who = (m: Memory) => `${m.by.name}, ${m.by.relation}`
+export const who = (m: Memory) => [m.by.name, m.by.relation].filter(Boolean).join(', ')
 export const time = (s = 0) => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`
 /** Do something that might not work, and say so if it doesn't. */
 export function useTry() {

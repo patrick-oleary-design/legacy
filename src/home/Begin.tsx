@@ -16,7 +16,7 @@ export function Begin({ close, then }: { close: () => void; then: (l: Kept) => v
         <Choose label="It’s about" of={[{ id: 'them', name: 'Somebody I know' }, { id: 'me', name: 'Me' }]} value={[p.self ? 'me' : 'them']} set={([v]) => set({ ...p, self: v === 'me' || undefined })} />
         <PersonForm p={p} set={set} start />
         {!p.self && <div className="pair"><Field label="Your name" value={name} set={setName} /><Field label={`And who are you to ${p.name.trim() || 'them'}?`} value={rel} set={setRel} placeholder="his niece" /></div>}
-        <Wrong>{wrong}</Wrong><div className="row"><Do type="submit" disabled={busy || !p.name.trim() || (!p.self && (!name.trim() || !rel.trim()))}>{busy ? 'Cutting the keys…' : 'Begin'}</Do></div>
+        <Wrong>{wrong}</Wrong><div className="row"><Do type="submit" disabled={busy || !p.name.trim() || (!p.self && !name.trim())}>{busy ? 'Cutting the keys…' : 'Begin'}</Do></div>
       </form></Sheet>
   )
 }

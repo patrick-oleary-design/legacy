@@ -221,6 +221,17 @@ export class Kept extends Legacy {
     await this.refresh()
   }
 
+  /** Say who you are again, or `lock`: a new secret, after which the old link opens nothing. */
+  async becomeMe(name: string, relation: string, lock = false) {
+    const secret = lock ? newSecret() : this.secret, keys = lock ? await fromSecret(secret) : this.keys, id = this.passId, wraps: Record<string, string> = {}
+    if (lock) { await this.refresh(); for (const [i, k] of this.itemKeys) wraps[i] = await seal(keys.mine, k, `key:${i}`) }
+    const grant: Grant = { ...this.grant, me: { name, relation } }
+    await call(this.keys.auth, 'PUT', 'me', { ...(lock ? { auth: keys.auth, wraps } : {}), grant: await seal(keys.wrap, grant, `grant:${id}`), card: await sealFor(this.grant.shut, { name, relation } satisfies Card, `card:${id}`), escrow: await sealFor(this.grant.shut, { wrap: keys.wrap }, `escrow:${id}`) })
+    this.secret = secret
+    this.keys = keys
+    await this.refresh()
+  }
+
   static async begin(person: Person, me: { name: string; relation: string }, circles: string[], founder: string) {
     const id = newId(), pass = newId(), secret = newSecret(), keys = await fromSecret(secret), pair = await newPair()
     const grant: Grant = { v: 1, keys: { [EVERYONE]: { name: 'Everyone with a link', key: newKey() } }, ...pair, me }

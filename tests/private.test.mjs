@@ -92,6 +92,22 @@ test('changing who it’s for, moving someone, and closing a link all take hold'
   await assert.rejects(A.Kept.open(secretOf(url)), /closed/)
 })
 
+test('changing the lock keeps everything, and the old link opens nothing', async () => {
+  const t = await A.Kept.open(secretOf(await keeper.makeLink({ name: 'L', role: 'teller', circles: [family] })))
+  await t.join('Lou', 'a cousin')
+  await add(t, { text: 'Lou’s alone', circles: [] }); await add(t, { text: 'from Lou', circles: [family] })
+  const old = t.secret, before = await sees(old)
+  await t.becomeMe('Lou', 'his cousin', true)
+  assert.notEqual(t.secret, old)
+  await assert.rejects(A.Kept.open(old), /closed/)
+  assert.deepEqual(await sees(t.secret), before)
+  assert.equal((await A.Kept.open(t.secret)).me.relation, 'his cousin')
+  assert.ok((await sees(keeper.secret)).includes('from Lou'))
+  // (and a keeper can still change what Lou opens)
+  await keeper.setCircles((await keeper.people()).find((p) => p.card.name === 'Lou').id, [friends])
+  assert.ok((await sees(t.secret)).includes('the joke'))
+})
+
 test('a new circle, and a second keeper, whose link only works once', async () => {
   const id = await keeper.addCircle('Work')
   await add(keeper, { text: 'from work', circles: [id] })
