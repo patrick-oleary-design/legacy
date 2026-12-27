@@ -8,7 +8,7 @@ export function PersonForm({ p, set, start }: { p: Person; set: (p: Person) => v
   const up = (x: Partial<Person>) => set({ ...p, ...x }), [born, setBorn] = useState(p.born?.text ?? ''), [died, setDied] = useState(p.died?.text ?? ''), [other, setOther] = useState(''), s = p.shape ?? {}, shape = (x: Partial<Shape>) => up({ shape: { ...s, ...x } }), roles = [...new Set([...ROLES, ...p.roles])]
   return (
     <>
-      <Field label={p.self ? 'What do people call you?' : 'What did you call them?'} value={p.name} set={(name) => up({ name })} big autoFocus={start} />
+      <Field label={p.self ? 'What do people call you?' : 'What do people call them?'} value={p.name} set={(name) => up({ name })} big autoFocus={start} />
       {!start && <Field label="Their whole name, if it’s different" value={p.full ?? ''} set={(full) => up({ full: full || undefined })} />}
       {!p.self && <Choose label="Say" of={[{ id: 'he', name: 'he' }, { id: 'she', name: 'she' }, { id: 'they', name: 'they' }]} value={[p.they]} set={([they]) => up({ they })} />}
       {!p.self && <Choose label="Are they still living?" of={[{ id: 'living', name: 'Yes' }, { id: 'passed', name: 'They’ve died' }, { id: 'unsaid', name: 'I’d rather not say' }]} value={[p.life]} set={([life]) => up({ life, ...(life === 'passed' ? {} : { died: undefined }) })} />}

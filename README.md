@@ -4,7 +4,7 @@ A private place to keep somebody: what they said, how they sounded, the photo ev
 
 The first Yore project. A working prototype, as a web app that installs on a phone.
 
-**Live:** https://yore-legacy.design-patrickoleary.workers.dev (goes live by itself with every push to `main`)
+**Live:** https://yore-legacy.design-patrickoleary.workers.dev (built by Cloudflare from `main`; see STATUS for the one switch that makes it automatic)
 
 Start with Edie, who's on the front page. She's invented, so there's a full one to look at without borrowing anybody real.
 

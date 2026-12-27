@@ -96,7 +96,7 @@ export function Walk({ l, open, add, go, still, by }: Props) {
               {c.questions.map((q) => <Open key={q.id} text={q.text} by={`${q.by.name} would like to know`} tell={l.canAdd && !l.as ? () => add({ asked: q.text, question: q.id }) : undefined} />)}
             </section>
           ))}
-          <End l={l} tellers={tellers} r={r} strip={strip} add={add} go={go} by={by} />
+          <End l={l} tellers={p.self ? tellers : tellers.filter((t) => t.name !== p.name)} r={r} strip={strip} add={add} go={go} by={by} />
         </div>
       </div>
       {!CALM && <Walker l={l} strip={strip} r={r} list={list} ages={useAges(p.born?.from, p.died?.from, parts)} ink={ink} lit={lit} bg={bg} />}
@@ -182,12 +182,13 @@ export function likely(t: Teller): { shape: Shape; age: number; who: number } {
   return { who: h % 97, age: /grand(son|daughter|child)/i.test(t.relation) ? 24 : 34 + (h % 38), shape: { hair: she ? (h % 3 ? 'bob' : 'long') : 'short', coat: h % 5 < 2, build: 0.3 + ((h >> 3) % 5) / 10 } }
 }
 function End({ l, tellers, r, strip, add, go, by }: { l: Legacy; tellers: (Teller & { n: number })[]; r: Room; strip: Strip; add: Props['add']; go: Props['go']; by: Props['by'] }) {
-  const p = l.person, w = words(p), step = r.tall ? 104 : 150, from = r.W * (r.tall ? 0.9 : 0.95), wide = Math.max(r.W * 0.5, tellers.length * step), ref = useRef<HTMLCanvasElement>(null), high = Math.round(r.them * 1.9)
+  const p = l.person, w = words(p), step = r.tall ? 104 : 150, from = r.W * (r.tall ? 1.02 : 0.95), wide = tellers.length ? Math.max(r.W * 0.5, tellers.length * step) : 0, sun = from * 0.78, glow = Math.min(sun * 0.98, Math.max(r.W, r.H) * 0.56), ref = useRef<HTMLCanvasElement>(null), high = Math.round(r.them * 1.9)
   const now = useRef({ strip, from, r })
   now.current = { strip, from, r }
   const key = tellers.map((t) => t.id + t.n).join()
   useEffect(() => {
-    const c = ref.current!, g = c.getContext('2d')!, dpr = Math.min(2, devicePixelRatio || 1), most = Math.max(1, ...tellers.map((t) => t.n)), us = tellers.map((t) => { const k = likely(t); return { ...k, n: 520 + 1000 * (t.n / most), f: makeFigure(k.shape, 1600, k.who) } })
+    if (!ref.current) return
+    const c = ref.current, g = c.getContext('2d')!, dpr = Math.min(2, devicePixelRatio || 1), most = Math.max(1, ...tellers.map((t) => t.n)), us = tellers.map((t) => { const k = likely(t); return { ...k, n: 520 + 1000 * (t.n / most), f: makeFigure(k.shape, 1600, k.who) } })
     c.width = wide * dpr; c.height = high * dpr
     let raf = 0, here = CALM ? 1 : 0, last = 0
     const step_ = (ms: number) => {
@@ -206,8 +207,7 @@ function End({ l, tellers, r, strip, add, go, by }: { l: Legacy; tellers: (Telle
   }, [key, wide, high, step, r.them]) // eslint-disable-line react-hooks/exhaustive-deps
   const passed = p.life === 'passed', nobody = !tellers.length
   return (
-    <section className="walk__end" data-chapter data-end style={{ width: from + wide + r.W * (r.tall ? 0.24 : 0.16) }}>
-      <div className="walk__sun" style={{ left: from - r.W * 0.2, top: r.line }} aria-hidden />
+    <section className="walk__end" data-chapter data-end style={{ width: tellers.length ? from + wide + r.W * (r.tall ? 0.24 : 0.16) : r.W * 1.02, background: `radial-gradient(circle ${Math.round(glow)}px at ${Math.round(sun)}px ${r.line}px, #fff1c6, #fff8e600)` }}>
       <div className="up" style={{ left: r.W * 0.12, width: 'min(calc(var(--quote) * 13), 78vw)' }}>
         <h2 className="quote">{nobody ? 'The path goes on from here. It’s made of what people remember.' : p.self ? `This far, and still walking.` : passed ? `Carried by ${count(tellers.length)}.` : `This far, and still going.`}</h2>
       </div>
@@ -220,10 +220,10 @@ function End({ l, tellers, r, strip, add, go, by }: { l: Legacy; tellers: (Telle
           <Link onClick={() => strip.to(0, 2.2)}>Walk back</Link>
         </div>
       </div>
-      <div className="walk__us" style={{ left: from, width: wide, top: r.line - high + 6 }}>
+      {tellers.length > 0 && <div className="walk__us" style={{ left: from, width: wide, top: r.line - high + 6 }}>
         <canvas ref={ref} style={{ width: wide, height: high }} aria-hidden />
         <ul>{tellers.map((t) => <li key={t.id} style={{ width: step }}><button type="button" onClick={() => by(t)}><b>{t.name}</b><span>{t.relation}</span></button></li>)}</ul>
-      </div>
+      </div>}
     </section>
   )
 }

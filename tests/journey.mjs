@@ -24,7 +24,7 @@ try {
   // Someone begins
   const kim = await person('Kim')
   await kim.p.goto(`${store.base}/#begin=${FOUNDER}`)
-  await kim.fill('What did you call them?', 'Sol');
+  await kim.fill('What do people call them?', 'Sol');
   assert.ok(!kim.p.url().includes(FOUNDER), 'the key doesn’t stay in the address')
   await kim.p.getByLabel('he', { exact: true }).check(); await kim.p.getByLabel('uncle', { exact: true }).check(); await kim.p.getByLabel('friend', { exact: true }).check()
   await kim.fill('Your name', 'Kim'); await kim.fill('And who are you to Sol?', 'his niece'); await kim.shot('1-begin')

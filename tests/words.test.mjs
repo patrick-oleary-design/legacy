@@ -25,3 +25,11 @@ test('a walk goes by the years, or by who they were, and loses nothing', () => {
   assert.deepEqual(A.chapters(p, ms, [], 'years').flatMap((c) => c.memories.map((x) => x.id)).slice(0, 3), ['3', '1', '4'])
   assert.deepEqual(A.chapters(p, [], [], 'people').map((c) => c.name), ['A son', 'An uncle'])
 })
+test('nothing we ask hints that somebody’s died, unless we’ve been told', () => {
+  for (const life of ['unsaid', 'living']) for (const they of ['he', 'she', 'they']) {
+    const q = A.prompts({ name: 'P', roles: ['uncle'], they, life }), all = [...q.small, ...q.people, ...q.big].map((x) => x.text)
+    for (const t of all) assert.doesNotMatch(t, /one more|never met|\b(was|had|were|could) (always|he|she|they|P)\b|undefined/i, t)
+  }
+  const past = A.prompts({ name: 'P', roles: ['uncle'], they: 'he', life: 'passed' })
+  assert.ok(past.people.some((x) => x.text === 'What was P like as an uncle?'))
+})

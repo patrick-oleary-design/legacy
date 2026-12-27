@@ -121,7 +121,6 @@ button:disabled { cursor: default; }
   .walk__order { min-height: 34px; padding: 0; }
 }
 
-.walk__sun { position: absolute; width: 150vmax; height: 150vmax; translate: -40% -50%; pointer-events: none; background: radial-gradient(closest-side, #fff3cf 0, #fff8e600 72%); }
 .walk__next { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: .2em; }
 .walk__us { position: absolute; }
 .walk__us canvas { display: block; }

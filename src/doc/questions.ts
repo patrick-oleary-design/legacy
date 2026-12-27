@@ -21,14 +21,14 @@ export function prompts(p: Person): { small: Prompt[]; people: Prompt[]; big: Pr
     small: [
       { id: 'pocket', text: `What ${was} always in ${n}’s pockets?`, kind: 'detail' }, { id: 'say', text: `What ${did} ${n} say so often that you can hear it?`, kind: 'saying' }, { id: 'tea', text: `How ${did} ${w.they} take ${w.their} tea?`, kind: 'detail' },
       { id: 'song', text: `Which song ${v('was', 'is', 'is')} ${n}’s?`, kind: 'song' }, { id: 'joke', text: `Which joke ${did} ${w.they} tell every time?`, kind: 'joke' }, { id: 'hands', text: `What ${v('could', 'can', 'can')} ${w.they} do with ${w.their} hands?`, kind: 'detail' },
-      { id: 'photo', text: `Which photo of ${w.them} would you save from a fire?`, kind: 'photo' }, { id: 'road', text: `How would you know it was ${w.them} from across the road?`, kind: 'detail' },
+      { id: 'photo', text: `Which photo of ${w.them} is most like ${w.them}?`, kind: 'photo' }, { id: 'road', text: `How would you know it was ${w.them} from across the road?`, kind: 'detail' },
     ],
     people: [
       ...p.roles.map((r) => ({ id: `as-${r}`, text: `What ${was} ${n} like as ${/^[aeiou]/i.test(r) ? 'an' : 'a'} ${r}?`, kind: 'story' as const })),
       { id: 'met', text: `Where were you when you first met ${w.them}?`, kind: 'story' }, { id: 'learn', text: `What do you do now that you got from ${w.them}?`, kind: 'story' }, { id: 'row', text: `What did the two of you argue about?`, kind: 'story' },
     ],
     big: [
-      { id: 'grand', text: `What should somebody who never met ${w.them} know first?`, kind: 'story' }, { id: 'proud', text: `What ${v('was', 'is', 'are')} ${w.they} proud of, and ${v('did', 'does', 'do')} ${w.they} ever say so?`, kind: 'story' }, { id: 'brave', text: `When did you see ${w.them} be brave?`, kind: 'story' }, { id: 'day', text: `If you ${v('could have', 'had', 'had')} one more ordinary day with ${w.them}, what would you do?`, kind: 'story' }, { id: 'keep', text: `What of ${w.their} things would you keep?`, kind: 'photo' },
+      { id: 'grand', text: past ? `What should somebody who never met ${w.them} know first?` : `What should somebody know before they meet ${w.them}?`, kind: 'story' }, { id: 'proud', text: `What ${v('was', 'is', 'are')} ${w.they} proud of, and ${v('did', 'does', 'do')} ${w.they} ever say so?`, kind: 'story' }, { id: 'brave', text: `When did you see ${w.them} be brave?`, kind: 'story' }, { id: 'day', text: past ? `If you could have one more ordinary day with ${w.them}, what would you do?` : `What’s an ordinary day with ${w.them} like?`, kind: 'story' }, { id: 'keep', text: past ? `What of ${w.their} things would you keep?` : `What of ${w.their} things couldn’t belong to anybody else?`, kind: 'photo' },
     ],
   }
 }

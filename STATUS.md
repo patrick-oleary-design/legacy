@@ -13,6 +13,7 @@
 
 ## Known
 
+- **Pushing doesn't put it live by itself yet.** Cloudflare's GitHub app can't see this repository. On GitHub: Settings, Applications, Cloudflare Workers and Pages, Configure, and add `legacy`. Until then, start a build by hand in Cloudflare: Workers, yore-legacy, Builds
 - A copy can be read by software (`readCopy`), but there's no button for putting one back yet
 - A film has to arrive whole before it plays, because it's locked
 - Two people changing the same thing at once: the last one wins
