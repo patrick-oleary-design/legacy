@@ -1,0 +1,8 @@
+node_modules
+dist
+.wrangler
+.dev.vars
+*.log
+/scratch
+# Nobody's real memories belong in a repository: copies of a legacy stay out
+*.yore.zip

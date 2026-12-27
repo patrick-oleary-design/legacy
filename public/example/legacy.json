@@ -1,0 +1,827 @@
+{
+ "format": "yore-legacy/1",
+ "saved": "2026-12-27T12:00:00.000Z",
+ "person": {
+  "name": "Edie",
+  "full": "Edie Fairweather",
+  "they": "she",
+  "life": "passed",
+  "born": {
+   "text": "1931",
+   "from": 1931,
+   "to": 1931
+  },
+  "died": {
+   "text": "2019",
+   "from": 2019,
+   "to": 2019
+  },
+  "roles": [
+   "mother",
+   "sister",
+   "grandmother",
+   "friend",
+   "teacher"
+  ],
+  "line": "She tuned every piano between Marram and the moor, and could tell you which ones were lying.",
+  "shape": {
+   "hair": "bob",
+   "coat": true
+  },
+  "invented": true
+ },
+ "circles": [
+  {
+   "id": "everyone",
+   "name": "Everyone with a link"
+  },
+  {
+   "id": "family01",
+   "name": "Family"
+  },
+  {
+   "id": "friends1",
+   "name": "Friends"
+  }
+ ],
+ "memories": [
+  {
+   "id": "beach",
+   "kind": "photo",
+   "by": {
+    "id": "teller-colin",
+    "name": "Colin",
+    "relation": "her little brother"
+   },
+   "as": "sister",
+   "media": [
+    {
+     "id": "beach38",
+     "type": "image/webp",
+     "name": "beach38.webp",
+     "bytes": 366940,
+     "width": 1500,
+     "height": 1120,
+     "words": "A small girl with a bucket walking out across a very wide, empty beach. Her footprints lead back out of the picture.",
+     "how": "made"
+    }
+   ],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-01T10:00:00.000Z",
+   "when": {
+    "text": "The summer of 1938",
+    "from": 1938,
+    "to": 1938
+   },
+   "where": "Marram sands",
+   "text": "The day the tide went out further than anybody had seen. She went after it. Dad had to go and get her."
+  },
+  {
+   "id": "gaps",
+   "kind": "story",
+   "by": {
+    "id": "teller-colin",
+    "name": "Colin",
+    "relation": "her little brother"
+   },
+   "as": "sister",
+   "media": [],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-01T11:00:00.000Z",
+   "title": "Eleven dead keys",
+   "when": {
+    "text": "About 1940",
+    "from": 1940,
+    "to": 1940
+   },
+   "where": "Over the chandler’s shop",
+   "text": "We had a piano with eleven dead keys. It came from the chapel for the price of taking it away.\n\nMost people would have minded. Edie learned to play round the gaps. She was ten before she sat down at one that worked, and she cried, and Mum thought it was because she was happy.\n\nIt wasn’t. She said there were too many notes in it."
+  },
+  {
+   "id": "dads-bike",
+   "kind": "detail",
+   "by": {
+    "id": "teller-colin",
+    "name": "Colin",
+    "relation": "her little brother"
+   },
+   "as": "sister",
+   "media": [],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-02T10:00:00.000Z",
+   "when": {
+    "text": "When she was nine",
+    "from": 1940,
+    "to": 1940
+   },
+   "text": "She could tell our dad’s bike from next door’s, upstairs, with her head under a pillow."
+  },
+  {
+   "id": "pell",
+   "kind": "voice",
+   "by": {
+    "id": "teller-edie",
+    "name": "Edie",
+    "relation": "herself, in 2011"
+   },
+   "as": "teacher",
+   "media": [
+    {
+     "id": "edie",
+     "type": "audio/mpeg",
+     "name": "edie.mp3",
+     "bytes": 150957,
+     "seconds": 12.6,
+     "words": "Mister Pell. He was blind in one eye, and he only had the one coat. He’d hit a note, and he’d never say, what’s wrong with it. He’d say, what does it want? And you had to stand there until you knew.",
+     "how": "made"
+    }
+   ],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-02T11:00:00.000Z",
+   "title": "What does it want?",
+   "when": {
+    "text": "1948, at Harkness’s",
+    "from": 1948,
+    "to": 1948
+   },
+   "asked": "Who taught you the thing you’re best at?"
+  },
+  {
+   "id": "works",
+   "kind": "photo",
+   "by": {
+    "id": "teller-ruth",
+    "name": "Ruth",
+    "relation": "her daughter"
+   },
+   "as": "mother",
+   "media": [
+    {
+     "id": "works49",
+     "type": "image/webp",
+     "name": "works49.webp",
+     "bytes": 438646,
+     "width": 1600,
+     "height": 1080,
+     "words": "A long workshop with tall windows and a row of upright pianos with their fronts off. A young woman is walking past them.",
+     "how": "made"
+    }
+   ],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-03T10:00:00.000Z",
+   "when": {
+    "text": "1949",
+    "from": 1949,
+    "to": 1949
+   },
+   "where": "Harkness & Sons, pianos",
+   "text": "The only girl in the building. She’d put Eddie on the form."
+  },
+  {
+   "id": "bike",
+   "kind": "photo",
+   "by": {
+    "id": "teller-maureen",
+    "name": "Maureen",
+    "relation": "her friend"
+   },
+   "as": "friend",
+   "media": [
+    {
+     "id": "bike56",
+     "type": "image/webp",
+     "name": "bike56.webp",
+     "bytes": 441682,
+     "width": 1080,
+     "height": 1440,
+     "words": "A black bicycle with a leather tool bag strapped on the back, leaning on a stone wall under an arched window.",
+     "how": "made"
+    }
+   ],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-03T11:00:00.000Z",
+   "when": {
+    "text": "1956",
+    "from": 1956,
+    "to": 1956
+   },
+   "where": "Outside the chapel at Thorsby End",
+   "text": "Forty miles on a good day, with thirty pounds of tools. She said the hills kept her hands warm."
+  },
+  {
+   "id": "sea-colin",
+   "kind": "story",
+   "by": {
+    "id": "teller-colin",
+    "name": "Colin",
+    "relation": "her little brother"
+   },
+   "as": "sister",
+   "media": [],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-04T10:00:00.000Z",
+   "title": "The piano that went to sea",
+   "when": {
+    "text": "1958",
+    "from": 1958,
+    "to": 1958
+   },
+   "where": "The Regatta Ballroom",
+   "text": "They were shutting the Regatta, and the council were going to break up the grand for the wood.\n\nEdie got six fishermen to carry it down the slipway. They lashed it across two herring boats and took it round the headland to the chapel on the evening tide. It lost a leg on the way.\n\nShe tuned it that night by a storm lamp, and it was played on the Sunday."
+  },
+  {
+   "id": "sea-maureen",
+   "kind": "story",
+   "by": {
+    "id": "teller-maureen",
+    "name": "Maureen",
+    "relation": "her friend"
+   },
+   "as": "friend",
+   "media": [],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-04T11:00:00.000Z",
+   "title": "It was four fishermen and me",
+   "after": "sea-colin",
+   "when": {
+    "text": "1958",
+    "from": 1958,
+    "to": 1958
+   },
+   "text": "And it was one boat. And it never lost a leg: she’d sawn it off herself, on the slipway, because it wouldn’t go under the rail.\n\nShe made me promise not to tell Colin.\n\nWell."
+  },
+  {
+   "id": "cine",
+   "kind": "film",
+   "by": {
+    "id": "teller-ruth",
+    "name": "Ruth",
+    "relation": "her daughter"
+   },
+   "as": "mother",
+   "media": [
+    {
+     "id": "cine63",
+     "type": "video/mp4",
+     "name": "cine63.mp4",
+     "bytes": 4520046,
+     "width": 640,
+     "height": 480,
+     "seconds": 11,
+     "words": "Silent colour cine film. A woman in a green dress and a yellow headscarf walks along the edge of the sea, stops, waves at whoever’s filming, and walks on.",
+     "how": "made"
+    }
+   ],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-05T10:00:00.000Z",
+   "title": "Eleven seconds",
+   "when": {
+    "text": "August 1963",
+    "from": 1963,
+    "to": 1963
+   },
+   "where": "Marram sands",
+   "text": "It’s all there is of her moving. Dad thought film was for scenery."
+  },
+  {
+   "id": "windbreak",
+   "kind": "photo",
+   "by": {
+    "id": "teller-ruth",
+    "name": "Ruth",
+    "relation": "her daughter"
+   },
+   "as": "mother",
+   "media": [
+    {
+     "id": "wind63",
+     "type": "image/webp",
+     "name": "wind63.webp",
+     "bytes": 398060,
+     "width": 1600,
+     "height": 1080,
+     "words": "A family of four from behind, sat on a tartan rug by a striped windbreak: a man, a woman in a yellow headscarf, and two children.",
+     "how": "made"
+    }
+   ],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-05T11:00:00.000Z",
+   "when": {
+    "text": "August 1963",
+    "from": 1963,
+    "to": 1963
+   },
+   "where": "Marram sands",
+   "text": "Same day. The small one in the orange is me, not talking to anybody."
+  },
+  {
+   "id": "drainpipe",
+   "kind": "voice",
+   "by": {
+    "id": "teller-maureen",
+    "name": "Maureen",
+    "relation": "her friend"
+   },
+   "as": "friend",
+   "media": [
+    {
+     "id": "maureen",
+     "type": "audio/mpeg",
+     "name": "maureen.mp3",
+     "bytes": 140301,
+     "seconds": 11.7,
+     "words": "Well, I’ll tell you what she was like. We’d be halfway down the front, in the pouring rain, and she’d stop. And she’d say, listen. And it’d be a drainpipe. B flat, she’d say. That’s a lovely B flat.",
+     "how": "made"
+    }
+   ],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-06T10:00:00.000Z",
+   "title": "B flat",
+   "when": {
+    "text": "Any wet day in the sixties",
+    "from": 1965,
+    "to": 1969
+   }
+  },
+  {
+   "id": "gatepost",
+   "kind": "joke",
+   "by": {
+    "id": "teller-maureen",
+    "name": "Maureen",
+    "relation": "her friend"
+   },
+   "as": "friend",
+   "media": [],
+   "circles": [
+    "friends1"
+   ],
+   "made": "2026-11-06T11:00:00.000Z",
+   "title": "Don’t tell Ruth",
+   "when": {
+    "text": "1971",
+    "from": 1971,
+    "to": 1971
+   },
+   "text": "You know the dent in the van that she told Ruth was a bollard?",
+   "more": "It was the vicar’s gatepost. Twice. The same gatepost, on the way in and on the way out."
+  },
+  {
+   "id": "inside",
+   "kind": "photo",
+   "by": {
+    "id": "teller-ruth",
+    "name": "Ruth",
+    "relation": "her daughter"
+   },
+   "as": "mother",
+   "media": [
+    {
+     "id": "inside74",
+     "type": "image/webp",
+     "name": "inside74.webp",
+     "bytes": 480058,
+     "width": 1280,
+     "height": 1280,
+     "words": "The inside of an upright piano by torchlight: strings, a row of felt hammers with one coming forward, and a wooden-handled tuning lever.",
+     "how": "made"
+    }
+   ],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-07T10:00:00.000Z",
+   "when": {
+    "text": "The school holidays, 1974",
+    "from": 1974,
+    "to": 1974
+   },
+   "text": "I held the torch. If I moved it, she’d wait. She never once said keep still."
+  },
+  {
+   "id": "winter",
+   "kind": "story",
+   "by": {
+    "id": "teller-ruth",
+    "name": "Ruth",
+    "relation": "her daughter"
+   },
+   "as": "mother",
+   "media": [],
+   "circles": [
+    "family01"
+   ],
+   "made": "2026-11-07T11:00:00.000Z",
+   "title": "The winter after Dad",
+   "when": {
+    "text": "1979",
+    "from": 1979,
+    "to": 1979
+   },
+   "text": "She didn’t tune anything from October to March. She said people’s pianos could wait, and they did.\n\nThen one morning I came down and she had the front off ours. It was still dark. She didn’t turn round. She said, “Your father’s let this go.”"
+  },
+  {
+   "id": "sea",
+   "kind": "photo",
+   "by": {
+    "id": "teller-maureen",
+    "name": "Maureen",
+    "relation": "her friend"
+   },
+   "as": "friend",
+   "media": [
+    {
+     "id": "sea87",
+     "type": "image/webp",
+     "name": "sea87.webp",
+     "bytes": 355522,
+     "width": 1600,
+     "height": 1080,
+     "words": "A woman in a white swimming cap walking through shallow water at sunrise.",
+     "how": "made"
+    }
+   ],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-08T10:00:00.000Z",
+   "when": {
+    "text": "1987",
+    "from": 1987,
+    "to": 1987
+   },
+   "where": "Marram, seven in the morning",
+   "text": "Every day from March to December. January and February she called showing off."
+  },
+  {
+   "id": "kettle",
+   "kind": "story",
+   "by": {
+    "id": "teller-dev",
+    "name": "Dev",
+    "relation": "who she taught"
+   },
+   "as": "teacher",
+   "media": [],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-08T11:00:00.000Z",
+   "title": "She taught me by leaving the room",
+   "when": {
+    "text": "2003",
+    "from": 2003,
+    "to": 2003
+   },
+   "where": "Her front room",
+   "text": "I was seventeen, and I’d been thrown off two courses. She put the lever in my hand, hit the A, and went to put the kettle on.\n\nI’d turn it, and from the kitchen she’d shout “no”. Or she’d shout nothing. It was four months before she shouted “there”.\n\nI’ve got a certificate somewhere. That’s the one I’d save."
+  },
+  {
+   "id": "missing",
+   "kind": "photo",
+   "by": {
+    "id": "teller-tom",
+    "name": "Tom",
+    "relation": "her grandson"
+   },
+   "as": "grandmother",
+   "media": [
+    {
+     "id": "keys04",
+     "type": "image/webp",
+     "name": "keys04.webp",
+     "bytes": 476608,
+     "width": 1600,
+     "height": 1080,
+     "words": "Piano keys close up. One of them has lost its ivory and is bare wood.",
+     "how": "made"
+    }
+   ],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-09T10:00:00.000Z",
+   "when": {
+    "text": "2004",
+    "from": 2004,
+    "to": 2004
+   },
+   "where": "Her piano",
+   "text": "I pulled the ivory off when I was three. She never got it mended. She said now she could find middle C in the dark."
+  },
+  {
+   "id": "sunday",
+   "kind": "voice",
+   "by": {
+    "id": "teller-tom",
+    "name": "Tom",
+    "relation": "her grandson"
+   },
+   "as": "grandmother",
+   "media": [
+    {
+     "id": "tom",
+     "type": "audio/mpeg",
+     "name": "tom.mp3",
+     "bytes": 140589,
+     "seconds": 11.7,
+     "words": "She used to ring me on a Sunday, about six. And she never said hello. She’d just play one note down the phone, over and over. And then she’d go: is that flat, or is it me?",
+     "how": "made"
+    }
+   ],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-09T11:00:00.000Z",
+   "title": "Six o’clock on a Sunday",
+   "when": {
+    "text": "2010, or so",
+    "from": 2010,
+    "to": 2010
+   }
+  },
+  {
+   "id": "forks",
+   "kind": "photo",
+   "by": {
+    "id": "teller-dev",
+    "name": "Dev",
+    "relation": "who she taught"
+   },
+   "as": "teacher",
+   "media": [
+    {
+     "id": "sill12",
+     "type": "image/webp",
+     "name": "sill12.webp",
+     "bytes": 359544,
+     "width": 1080,
+     "height": 1440,
+     "words": "A kitchen windowsill in the rain, with a jam jar full of tuning forks and a red mug of tea.",
+     "how": "made"
+    }
+   ],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-10T10:00:00.000Z",
+   "when": {
+    "text": "2012",
+    "from": 2012,
+    "to": 2012
+   },
+   "text": "She kept them like cutlery. When she stopped working she gave me the A, and said the rest were only opinions."
+  },
+  {
+   "id": "bench",
+   "kind": "photo",
+   "by": {
+    "id": "teller-tom",
+    "name": "Tom",
+    "relation": "her grandson"
+   },
+   "as": "grandmother",
+   "media": [
+    {
+     "id": "bench18",
+     "type": "image/webp",
+     "name": "bench18.webp",
+     "bytes": 318354,
+     "width": 1600,
+     "height": 1080,
+     "words": "An old woman in a bright red coat, from behind, on a bench facing a wide calm sea.",
+     "how": "made"
+    }
+   ],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-10T11:00:00.000Z",
+   "when": {
+    "text": "October 2018",
+    "from": 2018,
+    "to": 2018
+   },
+   "where": "The sea wall",
+   "text": "I asked her what she was listening to. She said, “All of it.”"
+  },
+  {
+   "id": "coat",
+   "kind": "photo",
+   "by": {
+    "id": "teller-ruth",
+    "name": "Ruth",
+    "relation": "her daughter"
+   },
+   "as": "mother",
+   "media": [
+    {
+     "id": "coat19",
+     "type": "image/webp",
+     "name": "coat19.webp",
+     "bytes": 366308,
+     "width": 1080,
+     "height": 1440,
+     "words": "A red coat hanging on its own in a sunlit hallway, with a walking stick beside it.",
+     "how": "made"
+    }
+   ],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-11T10:00:00.000Z",
+   "when": {
+    "text": "The spring after",
+    "from": 2020,
+    "to": 2020
+   },
+   "where": "Her hall",
+   "text": "It’s still up. Nobody’s said anything."
+  },
+  {
+   "id": "still-going",
+   "kind": "story",
+   "by": {
+    "id": "teller-dev",
+    "name": "Dev",
+    "relation": "who she taught"
+   },
+   "as": "teacher",
+   "media": [],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-11T11:00:00.000Z",
+   "title": "Still going round",
+   "when": {
+    "text": "Last month",
+    "from": 2026,
+    "to": 2026
+   },
+   "text": "I’ve got nine hundred pianos now. When I finish one I play her tune, to see if it’s telling the truth.\n\nLast month a woman came through from the kitchen with a tea towel in her hand. She said, “My mother’s tuner used to play that.”\n\nShe’d never known her name. I told her."
+  },
+  {
+   "id": "drifted",
+   "kind": "saying",
+   "by": {
+    "id": "teller-ruth",
+    "name": "Ruth",
+    "relation": "her daughter"
+   },
+   "as": "mother",
+   "media": [],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-12T10:00:00.000Z",
+   "text": "It isn’t broken. It’s only drifted.",
+   "more": "About pianos, mostly."
+  },
+  {
+   "id": "lift",
+   "kind": "joke",
+   "by": {
+    "id": "teller-tom",
+    "name": "Tom",
+    "relation": "her grandson"
+   },
+   "as": "grandmother",
+   "media": [],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-12T11:00:00.000Z",
+   "title": "Every single time she got in a lift",
+   "text": "What do you get if you drop a piano down a mine shaft?",
+   "more": "A flat miner."
+  },
+  {
+   "id": "tune",
+   "kind": "song",
+   "by": {
+    "id": "teller-ruth",
+    "name": "Ruth",
+    "relation": "her daughter"
+   },
+   "as": "mother",
+   "media": [
+    {
+     "id": "tune",
+     "type": "audio/mpeg",
+     "name": "tune.mp3",
+     "bytes": 430751,
+     "seconds": 35.9,
+     "words": "A slow, plain tune in three-four, on an old upright piano.",
+     "how": "made"
+    }
+   ],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-13T10:00:00.000Z",
+   "title": "It hasn’t got a name",
+   "more": "Edie Fairweather",
+   "text": "She played it at the end of every job. We thought it was a hymn. After the funeral we asked everybody, and it isn’t anything. She’d made it up."
+  },
+  {
+   "id": "sugar",
+   "kind": "detail",
+   "by": {
+    "id": "teller-tom",
+    "name": "Tom",
+    "relation": "her grandson"
+   },
+   "as": "grandmother",
+   "media": [],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-13T11:00:00.000Z",
+   "text": "Two sugars, stirred four times. If she stirred it five, something was up."
+  },
+  {
+   "id": "sit-down",
+   "kind": "saying",
+   "by": {
+    "id": "teller-colin",
+    "name": "Colin",
+    "relation": "her little brother"
+   },
+   "as": "sister",
+   "media": [],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-14T10:00:00.000Z",
+   "text": "You can hear a liar sit down.",
+   "more": "She was never wrong about it either."
+  },
+  {
+   "id": "pockets",
+   "kind": "detail",
+   "by": {
+    "id": "teller-maureen",
+    "name": "Maureen",
+    "relation": "her friend"
+   },
+   "as": "friend",
+   "media": [],
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-14T11:00:00.000Z",
+   "asked": "What was always in her pockets?",
+   "text": "A wedge of red felt, a pencil, and a boiled sweet she’d deny."
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-chapel",
+   "text": "Does anybody know what became of the chapel piano?",
+   "by": {
+    "id": "teller-ruth",
+    "name": "Ruth",
+    "relation": "her daughter"
+   },
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-20T10:00:00.000Z"
+  },
+  {
+   "id": "q-ep",
+   "text": "There’s “E.P.” scratched inside the lid of her tool box. Who was that?",
+   "by": {
+    "id": "teller-tom",
+    "name": "Tom",
+    "relation": "her grandson"
+   },
+   "circles": [
+    "everyone"
+   ],
+   "made": "2026-11-22T10:00:00.000Z"
+  }
+ ]
+}
