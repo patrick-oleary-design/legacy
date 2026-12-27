@@ -12,12 +12,12 @@ import { CALM, Do, Link, Sheet, time, useTry, who, Wrong } from '../ui'
 import { Audience, Choose, Field, Standing } from './fields'
 import { record, take, type Got } from './media'
 
-const WAYS = (they: string, them: string): { kind: Kind; name: string; under: string }[] => [
+const WAYS = (they: string, them: string, their: string): { kind: Kind; name: string; under: string }[] => [
   { kind: 'story', name: 'Write it down', under: 'A story, or a few lines' },
   { kind: 'voice', name: 'Say it out loud', under: 'Record it now, as you’d tell it' },
   { kind: 'photo', name: 'A photo', under: 'And what was going on' },
   { kind: 'film', name: 'A film', under: 'Even a few seconds' },
-  { kind: 'saying', name: they === 'I' ? 'Something I say' : `Something ${they}’d say`, under: `In ${them === 'me' ? 'my' : them === 'him' ? 'his' : them} own words` },
+  { kind: 'saying', name: they === 'I' ? 'Something I say' : `Something ${they}’d say`, under: `In ${their} own words` },
   { kind: 'joke', name: 'A joke', under: 'The good one, or the bad one' },
   { kind: 'song', name: 'A song', under: `One that’s ${them === 'me' ? 'mine' : them === 'him' ? 'his' : them === 'her' ? 'hers' : 'theirs'}` },
   { kind: 'detail', name: 'One small thing', under: 'These matter more than you’d think' },
@@ -68,7 +68,7 @@ export function Compose({ l, seed, edit, close, see }: { l: Legacy; seed: Seed; 
         {asked ? <><p className="small">{seed.question || !l.about?.from ? 'The question' : `${l.about.from} would like to know`}</p><h2 className="quote">{asked}</h2></> : seed.after ? <><p className="small">After what {seed.after.by.name} said</p><h2 className="quote">What did it bring back?</h2></> : <h2 className="quote">{edit ? 'Change it' : p.self ? 'What would you like to put in?' : `What do you remember about ${p.name}?`}</h2>}
         {!kind ? (
           <>
-            <ul className="ways">{WAYS(w.they, w.them).filter((x) => !asked || ['story', 'voice', 'photo', 'detail'].includes(x.kind)).map((x) => <li key={x.kind}><button type="button" onClick={() => setKind(x.kind)}><b>{x.name}</b><span>{x.under}</span></button></li>)}</ul>
+            <ul className="ways">{WAYS(w.they, w.them, w.their).filter((x) => !asked || ['story', 'voice', 'photo', 'detail'].includes(x.kind)).map((x) => <li key={x.kind}><button type="button" onClick={() => setKind(x.kind)}><b>{x.name}</b><span>{x.under}</span></button></li>)}</ul>
             {!asked && !seed.after && some.length > 0 && <div className="deck"><h3>Or answer one of these</h3><ul>{some.map((q) => <li key={q.id}><button type="button" className="note" onClick={() => { setAsked(q.text); if (q.kind) setKind(q.kind); if (q.id.startsWith('as-')) setAs(q.id.slice(3)) }}>{q.text}</button></li>)}</ul><Link onClick={() => turn(turned + 1)}>Ask me something else</Link></div>}
           </>
         ) : (

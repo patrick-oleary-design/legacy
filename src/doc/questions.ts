@@ -19,7 +19,7 @@ export function prompts(p: Person): { small: Prompt[]; people: Prompt[]; big: Pr
   const did = past ? 'did' : s ? 'does' : 'do', was = past ? 'was' : 'is', v = (a: string, b: string, c: string) => (past ? a : s ? b : c)
   return {
     small: [
-      { id: 'pocket', text: `What ${was} always in ${n}’s pockets?`, kind: 'detail' }, { id: 'say', text: `What ${did} ${n} say so often that you can hear it?`, kind: 'saying' }, { id: 'tea', text: `How ${did} ${w.they} take ${w.their} tea?`, kind: 'detail' },
+      { id: 'pocket', text: `What ${was} always in ${n}’s pockets?`, kind: 'detail' }, { id: 'say', text: `What ${past ? 'did' : 'does'} ${n} say so often that you can hear it?`, kind: 'saying' }, { id: 'tea', text: `How ${did} ${w.they} take ${w.their} tea?`, kind: 'detail' },
       { id: 'song', text: `Which song ${v('was', 'is', 'is')} ${n}’s?`, kind: 'song' }, { id: 'joke', text: `Which joke ${did} ${w.they} tell every time?`, kind: 'joke' }, { id: 'hands', text: `What ${v('could', 'can', 'can')} ${w.they} do with ${w.their} hands?`, kind: 'detail' },
       { id: 'photo', text: `Which photo of ${w.them} is most like ${w.them}?`, kind: 'photo' }, { id: 'road', text: `How would you know it was ${w.them} from across the road?`, kind: 'detail' },
     ],
